@@ -1113,3 +1113,165 @@ html.is-compact-landscape .deck-play-table .modifier-rail-root.has-trophies {
   background: var(--deck-back, url("/art/backs/core.png")) center / 109% 102.5% no-repeat;
   image-rendering: auto;
 }
+
+/* --------------------------------------------------------------------------
+   8. Score Reason Board — stays under the played cards while scoring runs
+   -------------------------------------------------------------------------- */
+
+.sr-board {
+  position: absolute;
+  top: calc(50% + var(--card-h) / 2 + 8px);
+  left: 0;
+  right: 0;
+  z-index: 12;
+  display: flex;
+  justify-content: center;
+  padding: 0 4px;
+  box-sizing: border-box;
+  pointer-events: none;
+  font-family: "Galmuri11", ui-monospace, monospace;
+  font-size: max(18px, calc(var(--card-h) * 0.098));
+}
+
+.sr-board.is-dense {
+  font-size: max(17px, calc(var(--card-h) * 0.09));
+}
+
+.sr-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sr-board.is-dense .sr-list {
+  gap: 4px;
+}
+
+.sr-item {
+  display: flex;
+  min-width: 0;
+}
+
+.sr-tag {
+  --a: #a9c0c8;
+  --b: var(--a);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+  padding: 0.36em 0.56em 0.28em;
+  border: 2px solid #3a4248;
+  background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%) top / 100% 3px no-repeat, #0b0d10;
+  box-shadow: 2px 2px 0 #050709;
+  color: #f6efe0;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.sr-board.is-dense .sr-tag {
+  gap: 0.35em;
+  padding: 0.28em 0.45em 0.22em;
+}
+
+.sr-tag[data-a="red"] { --a: #ff7a52; }
+.sr-tag[data-a="yellow"] { --a: #ffd447; }
+.sr-tag[data-a="green"] { --a: #50dc6e; }
+.sr-tag[data-a="blue"] { --a: #5cc6ff; }
+.sr-tag[data-b="red"] { --b: #ff7a52; }
+.sr-tag[data-b="yellow"] { --b: #ffd447; }
+.sr-tag[data-b="green"] { --b: #50dc6e; }
+.sr-tag[data-b="blue"] { --b: #5cc6ff; }
+
+.sr-tag[data-kind="chain-burst"] { --a: #ffd447; --b: #ffd447; }
+.sr-tag[data-kind="mod"] { --a: #ff7a3d; --b: #ff7a3d; }
+.sr-tag[data-kind="catalyst"] { --a: #4fd0e0; --b: #4fd0e0; }
+.sr-tag[data-kind="trophy"] { --a: #c79a4b; --b: #c79a4b; }
+.sr-tag[data-kind="table"] { --a: #45db84; --b: #45db84; }
+.sr-tag[data-kind="card"],
+.sr-tag[data-kind="pattern"] { --a: #a9c0c8; --b: #a9c0c8; }
+
+.sr-tag.is-current {
+  border-color: #ffd36b;
+  box-shadow: 0 0 0 1px #ffd36b, 2px 2px 0 #050709;
+}
+
+.app-shell:not(.reduced-motion) .sr-tag.is-current {
+  animation: sr-pop 160ms cubic-bezier(.2, 1.5, .4, 1) both;
+}
+
+@keyframes sr-pop {
+  0% { scale: 0.88; }
+  45% { scale: 1.14; }
+  100% { scale: 1; }
+}
+
+.sr-name {
+  color: #f6efe0;
+  font-weight: 700;
+}
+
+.sr-vals {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+.sr-val {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.sr-val.is-fuel { color: #5fd4ff; }
+.sr-val.is-heat { color: #ff8c42; }
+.sr-val.is-factor {
+  color: #ff6b35;
+  font-size: 1.18em;
+  font-weight: 700;
+}
+.sr-val.is-coins { color: #ffd447; }
+
+html.is-compact-landscape .sr-board {
+  top: calc(50% + var(--card-h) / 2 + 4px);
+  padding: 0 2px;
+  font-size: max(11px, calc(var(--card-h) * 0.12));
+}
+
+html.is-compact-landscape .sr-board.is-dense {
+  font-size: 11px;
+}
+
+html.is-compact-landscape .sr-list {
+  gap: 3px 4px;
+}
+
+html.is-compact-landscape .sr-board.is-dense .sr-list {
+  gap: 2px 3px;
+}
+
+html.is-compact-landscape .sr-tag {
+  gap: 0.35em;
+  padding: 4px 6px 3px;
+  border-width: 1px;
+  background: linear-gradient(90deg, var(--a) 50%, var(--b) 50%) top / 100% 2px no-repeat, #0b0d10;
+  box-shadow: 1px 1px 0 #050709;
+}
+
+html.is-compact-landscape .sr-board.is-dense .sr-tag {
+  gap: 0.25em;
+  padding: 3px 5px 2px;
+}
+
+html.is-compact-landscape .sr-tag.is-current {
+  box-shadow: 0 0 0 1px #ffd36b, 1px 1px 0 #050709;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell .sr-tag.is-current {
+    animation: none !important;
+  }
+}

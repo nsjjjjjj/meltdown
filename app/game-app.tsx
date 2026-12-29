@@ -43,6 +43,7 @@ import {
 import { PLATINGS } from "../lib/game/jokers";
 import { BLAST_CHAIN, REACTIONS } from "../lib/game/reactions";
 import { buildScoreEvents, isBlast, type ScoreEvent } from "../lib/game/score-events";
+import { isNamedStep } from "../lib/game/score-reasons";
 import { HAND_TYPES } from "../lib/game/types";
 import { upgradeRun } from "../lib/game/upgrade-run";
 import { rulesOf, VOUCHER_IDS } from "../lib/game/vouchers";
@@ -91,6 +92,7 @@ import { Modal } from "./components/modal";
 import { RunFrame } from "./components/run-frame";
 import { capsulePath, catalystArtPath, coatingArtPath, digitPath, modArtPath, packArtPath, patternArtPath, voucherArtPath } from "./components/pixel-art";
 import { DISCARD_FLIGHT_MS, DISCARD_STEP_MS, ReactionSum, ReactionTable } from "./components/reaction-table";
+import { ScoreReasons } from "./components/score-reasons";
 import { NO_PICKS, type Picks } from "./components/card-drag";
 import { CardPicker } from "./components/card-picker";
 import { RouteView } from "./components/route-view";
@@ -339,7 +341,12 @@ function punchScore(event: ScoreEvent, step: number, pace: number, growth = 0, b
   // Strong catalysts and coatings act on the whole field; a strong core still shows its number on itself.
   const field = event.sourceKind === "mod" ? 0 : fieldStrength(event);
   // An explosion is loud, so what it gave is stamped larger and stays until the smoke thins.
-  stamp(field ? shellQuery(".deck-played-layout") ?? from : from, values, { duration: Math.max(320, (field || blast || core ? 980 : 680) * pace), big: field > 0 || (blast && event.sourceEffectId === "chain-burst"), size: (blast || core ? 1.35 : event.again ? 1.15 : 1) * (1 + build * 0.2) });
+  stamp(field ? shellQuery(".deck-played-layout") ?? from : from, values, {
+    duration: Math.max(320, (field || blast || core ? 980 : 680) * pace),
+    big: field > 0 || (blast && event.sourceEffectId === "chain-burst"),
+    size: (blast || core ? 1.35 : event.again ? 1.15 : 1) * (1 + build * 0.2),
+    name: isNamedStep(event) ? event.label : undefined,
+  });
   if (!core && !event.again) punch(from.querySelector(".number-card") ?? from, multiplied ? 1.1 : 0.6 + build * 0.3);
   if (field === 1) document.querySelectorAll(".deck-game-shell .deck-played-card .number-card").forEach((card, index) => window.setTimeout(() => punch(card, 0.5), 90 + index * 45));
   const wallet = shellQuery(".rg-wallet");
@@ -2139,6 +2146,9 @@ function GameTable({
                     scoreEventIndex={scorePlayback.eventIndex}
                     playbackPhase={scorePlayback.phase}
                   />
+                  {scorePlayback.phase !== "moving" && (
+                    <ScoreReasons events={scorePlayback.events} index={scorePlayback.eventIndex} />
+                  )}
                   {/* On screen the stamps and the left rail say it; this is for screen readers. */}
                   {currentScoreEvent && <output className="dm-sr-only" key={currentScoreEvent.id}>{currentScoreEvent.label} {formatScoreEventValue(currentScoreEvent)}</output>}
                 </>

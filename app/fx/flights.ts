@@ -278,18 +278,31 @@ export type ScoreTone = "chips" | "mult" | "xmult" | "coins";
 const worn = new WeakMap<Element, HTMLElement>();
 
 /** What a step gave, stamped on the thing that gave it. It never travels: it hits, stays to be read, and is gone. */
-export function stamp(on: Element, values: readonly (readonly [text: string, tone: ScoreTone])[], { duration = 640, big = false, size = 1 }: { readonly duration?: number; readonly big?: boolean; readonly size?: number } = {}): void {
+export function stamp(
+  on: Element,
+  values: readonly (readonly [text: string, tone: ScoreTone])[],
+  { duration = 640, big = false, size = 1, name }: { readonly duration?: number; readonly big?: boolean; readonly size?: number; readonly name?: string } = {},
+): void {
   const host = flightLayer(true);
   if (!host || values.length === 0) return;
   const box = boxOf(on);
   const label = document.createElement("div");
-  label.className = `fx-stamp${big ? " is-big" : ""}`;
+  label.className = `fx-stamp${big ? " is-big" : ""}${name ? " has-name" : ""}`;
+  if (name) {
+    const plate = document.createElement("span");
+    plate.className = "fx-stamp-name";
+    plate.textContent = name;
+    label.append(plate);
+  }
+  const row = document.createElement("div");
+  row.className = "fx-stamp-values";
   for (const [text, tone] of values) {
     const value = document.createElement("b");
     value.className = `is-${tone}`;
     value.textContent = text;
-    label.append(value);
+    row.append(value);
   }
+  label.append(row);
   label.style.setProperty("--stamp-size", String(size));
   // Hits can follow faster than a stamp fades: the new one takes the place of the old.
   worn.get(on)?.remove();
@@ -299,7 +312,10 @@ export function stamp(on: Element, values: readonly (readonly [text: string, ton
   const below = box.y < label.offsetHeight * 1.5;
   const x = box.x + box.width / 2 - label.offsetWidth / 2;
   const y = big ? box.y + (box.height - label.offsetHeight) / 2 : below ? box.y + box.height - label.offsetHeight * 0.7 : box.y - label.offsetHeight * 0.55;
-  Object.assign(label.style, { left: `${Math.max(4, Math.min(host.clientWidth - label.offsetWidth - 4, x))}px`, top: `${y}px` });
+  Object.assign(label.style, {
+    left: `${Math.max(4, Math.min(host.clientWidth - label.offsetWidth - 4, x))}px`,
+    top: `${Math.max(4, Math.min(host.clientHeight - label.offsetHeight - 4, y))}px`,
+  });
   const tilt = Math.random() < 0.5 ? -1 : 1;
   const frames: Keyframe[] = isCalm() ? [{ opacity: 1 }, { opacity: 1 }] : [
     { scale: "0", rotate: `${tilt * -16}deg`, easing: "cubic-bezier(.2, .8, .3, 1)" },
