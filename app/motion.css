@@ -26,7 +26,20 @@
 html.is-compact-landscape .fx-token { padding: 0 5px; font-size: 15px; box-shadow: 0 0 0 2px #0b0d10, 0 0 10px 1px #a87a12; }
 
 /* What a scoring step gave, stamped on the card that gave it. */
-.fx-stamp { position: absolute; display: flex; gap: 6px; }
+.fx-stamp { position: absolute; display: flex; flex-direction: column; align-items: center; }
+.fx-stamp-values { display: flex; gap: 6px; }
+.fx-stamp-name {
+  position: relative;
+  z-index: 1;
+  padding: 4px 8px 3px;
+  font: 700 max(11px, calc(16px * var(--stamp-size, 1)))/1 "Galmuri11", monospace;
+  color: #fff4d8;
+  background: #0b0d10;
+  border: 2px solid #0b0d10;
+  border-bottom: 0;
+  box-shadow: inset 0 2px 0 #4a5763, 5px 4px 0 rgb(0 0 0 / .45);
+  white-space: nowrap;
+}
 .fx-stamp b {
   padding: 5px 11px 4px;
   font: 700 calc(28px * var(--stamp-size, 1))/1 "Galmuri11", monospace;
@@ -39,10 +52,39 @@ html.is-compact-landscape .fx-token { padding: 0 5px; font-size: 15px; box-shado
 .fx-stamp .is-mult { --stamp: #e0461f; }
 .fx-stamp .is-xmult { --stamp: #c4152f; font-size: calc(34px * var(--stamp-size, 1)); }
 .fx-stamp .is-coins { --stamp: #b98410; }
+.fx-stamp.is-big .fx-stamp-name {
+  padding: 6px 14px 4px;
+  font-size: max(18px, calc(40px * var(--stamp-size, 1)));
+  border-width: 3px;
+  border-bottom: 0;
+  box-shadow: inset 0 3px 0 #4a5763, 9px 7px 0 rgb(0 0 0 / .45);
+}
 .fx-stamp.is-big b { padding: 10px 24px 8px; font-size: calc(72px * var(--stamp-size, 1)); box-shadow: 0 0 0 5px #0b0d10, 9px 11px 0 rgb(0 0 0 / .5); }
-html.is-compact-landscape .fx-stamp { gap: 3px; }
+@media (min-width: 1001px) and (min-height: 600px) {
+  html:not(.is-compact-landscape):not(.is-forced-landscape) .fx-stamp-name {
+    font-size: calc(max(16px, 17 * var(--u, 1px)) * var(--stamp-size, 1));
+  }
+  html:not(.is-compact-landscape):not(.is-forced-landscape) .fx-stamp.is-big .fx-stamp-name {
+    font-size: calc(max(34px, 40 * var(--u, 1px)) * var(--stamp-size, 1));
+  }
+}
+html.is-compact-landscape .fx-stamp-values { gap: 3px; }
+html.is-compact-landscape .fx-stamp-name {
+  padding: 2px 5px 1px;
+  font-size: max(11px, calc(10px * var(--stamp-size, 1)));
+  border-width: 1px;
+  border-bottom: 0;
+  box-shadow: inset 0 1px 0 #4a5763, 3px 2px 0 rgb(0 0 0 / .45);
+}
 html.is-compact-landscape .fx-stamp b { padding: 3px 6px 2px; font-size: calc(17px * var(--stamp-size, 1)); box-shadow: 0 0 0 2px #0b0d10, 3px 3px 0 rgb(0 0 0 / .5); }
 html.is-compact-landscape .fx-stamp .is-xmult { font-size: calc(21px * var(--stamp-size, 1)); }
+html.is-compact-landscape .fx-stamp.is-big .fx-stamp-name {
+  padding: 3px 8px 2px;
+  font-size: max(14px, calc(22px * var(--stamp-size, 1)));
+  border-width: 2px;
+  border-bottom: 0;
+  box-shadow: inset 0 2px 0 #4a5763, 5px 4px 0 rgb(0 0 0 / .45);
+}
 html.is-compact-landscape .fx-stamp.is-big b { padding: 5px 13px 4px; font-size: calc(40px * var(--stamp-size, 1)); box-shadow: 0 0 0 3px #0b0d10, 5px 6px 0 rgb(0 0 0 / .5); }
 
 /* The core at work steps forward out of its row while the others wait in the dark. */
